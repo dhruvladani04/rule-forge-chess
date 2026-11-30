@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuleForge Chess</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="brand" id="brand" type="button" aria-label="RuleForge Chess home">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand-name">RuleForge Chess</span>
+    <span class="stage-tag">Prototype</span>
+  </button>
+  <nav class="nav" aria-label="Views">
+    <button type="button" id="navHome" class="navbtn">Discover</button>
+    <button type="button" id="navStudio" class="navbtn">Studio</button>
+  </nav>
+  <button type="button" id="themeBtn" class="ghost" aria-label="Change colour theme">Theme: auto</button>
+</header>
+
+<main id="main">
+  <section id="home" aria-label="Discover and create"></section>
+  <section id="studio" hidden aria-label="Game studio">
+    <div class="studio">
+      <section class="stage-col" aria-label="Game">
+        <div id="vhead" class="vhead"></div>
+        <div class="board-wrap" id="wrap">
+          <div id="frame" class="frame">
+            <div class="bstack">
+              <div id="board" class="board" role="group" aria-label="Chessboard"></div>
+              <div id="fx" class="fxlayer" aria-hidden="true"></div>
+            </div>
+          </div>
+          <div id="promo" class="promo" hidden></div>
+          <div id="overlay" class="over-card" hidden></div>
+        </div>
+        <div id="status" class="status" aria-live="polite"></div>
+        <div id="ticker" class="ticker" aria-live="polite"></div>
+        <div id="abilities" class="abil"></div>
+        <div id="controls" class="controls"></div>
+        <div id="moves" class="moves"></div>
+      </section>
+      <aside class="panel ai" id="ai" aria-label="AI rule creator"></aside>
+      <aside class="panel tabs" id="tabs" aria-label="Rules workspace">
+        <div id="tabbar" class="tabbar" role="tablist"></div>
+        <div id="tabbody" class="tabbody"></div>
+      </aside>
+    </div>
+  </section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="engine.js"></script>
+<script src="presets.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
