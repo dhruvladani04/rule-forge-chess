@@ -1,0 +1,45 @@
+{
+  "description": "board.width > 16",
+  "expect": [
+    {
+      "code": "OUT_OF_RANGE",
+      "path": "board.width"
+    }
+  ],
+  "spec": {
+    "specVersion": 1,
+    "meta": {
+      "name": "Fixture base"
+    },
+    "board": {
+      "width": 17,
+      "height": 5
+    },
+    "pieces": {
+      "K": {
+        "name": "King",
+        "royal": true,
+        "moves": [
+          {
+            "kind": "leap",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      },
+      "R": {
+        "name": "Rook",
+        "moves": [
+          {
+            "kind": "slide",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      }
+    },
+    "setup": {
+      "placement": ["k...r", ".....", ".....", ".....", "R...K"]
+    }
+  }
+}

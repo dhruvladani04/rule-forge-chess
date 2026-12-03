@@ -1,0 +1,144 @@
+{
+  "description": "33 piece types",
+  "expect": [
+    {
+      "code": "LIMIT_EXCEEDED",
+      "path": "pieces"
+    }
+  ],
+  "spec": {
+    "specVersion": 1,
+    "meta": {
+      "name": "Fixture base"
+    },
+    "board": {
+      "width": 5,
+      "height": 5
+    },
+    "pieces": {
+      "K": {
+        "name": "King",
+        "royal": true,
+        "moves": [
+          {
+            "kind": "leap",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      },
+      "R": {
+        "name": "Rook",
+        "moves": [
+          {
+            "kind": "slide",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      },
+      "P0": {
+        "moves": []
+      },
+      "P1": {
+        "moves": []
+      },
+      "P2": {
+        "moves": []
+      },
+      "P3": {
+        "moves": []
+      },
+      "P4": {
+        "moves": []
+      },
+      "P5": {
+        "moves": []
+      },
+      "P6": {
+        "moves": []
+      },
+      "P7": {
+        "moves": []
+      },
+      "P8": {
+        "moves": []
+      },
+      "P9": {
+        "moves": []
+      },
+      "P10": {
+        "moves": []
+      },
+      "P11": {
+        "moves": []
+      },
+      "P12": {
+        "moves": []
+      },
+      "P13": {
+        "moves": []
+      },
+      "P14": {
+        "moves": []
+      },
+      "P15": {
+        "moves": []
+      },
+      "P16": {
+        "moves": []
+      },
+      "P17": {
+        "moves": []
+      },
+      "P18": {
+        "moves": []
+      },
+      "P19": {
+        "moves": []
+      },
+      "P20": {
+        "moves": []
+      },
+      "P21": {
+        "moves": []
+      },
+      "P22": {
+        "moves": []
+      },
+      "P23": {
+        "moves": []
+      },
+      "P24": {
+        "moves": []
+      },
+      "P25": {
+        "moves": []
+      },
+      "P26": {
+        "moves": []
+      },
+      "P27": {
+        "moves": []
+      },
+      "P28": {
+        "moves": []
+      },
+      "P29": {
+        "moves": []
+      },
+      "P30": {
+        "moves": []
+      },
+      "P31": {
+        "moves": []
+      },
+      "P32": {
+        "moves": []
+      }
+    },
+    "setup": {
+      "placement": ["k...r", ".....", ".....", ".....", "R...K"]
+    }
+  }
+}

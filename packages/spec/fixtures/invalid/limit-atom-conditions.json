@@ -1,0 +1,62 @@
+{
+  "description": "5 conditions on one atom",
+  "expect": [
+    {
+      "code": "LIMIT_EXCEEDED",
+      "path": "pieces.R.moves.0.conditions"
+    }
+  ],
+  "spec": {
+    "specVersion": 1,
+    "meta": {
+      "name": "Fixture base"
+    },
+    "board": {
+      "width": 5,
+      "height": 5
+    },
+    "pieces": {
+      "K": {
+        "name": "King",
+        "royal": true,
+        "moves": [
+          {
+            "kind": "leap",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      },
+      "R": {
+        "name": "Rook",
+        "moves": [
+          {
+            "kind": "slide",
+            "vector": [1, 0],
+            "symmetry": "all",
+            "conditions": [
+              {
+                "first_move": true
+              },
+              {
+                "first_move": true
+              },
+              {
+                "first_move": true
+              },
+              {
+                "first_move": true
+              },
+              {
+                "first_move": true
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "setup": {
+      "placement": ["k...r", ".....", ".....", ".....", "R...K"]
+    }
+  }
+}

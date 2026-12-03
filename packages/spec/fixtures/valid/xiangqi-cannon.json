@@ -1,0 +1,19 @@
+{
+  "meta": { "name": "Cannon duel" },
+  "board": { "width": 6, "height": 6 },
+  "pieces": {
+    "K": {
+      "name": "King",
+      "royal": true,
+      "moves": [{ "kind": "leap", "vector": [1, 0], "symmetry": "all" }]
+    },
+    "C": {
+      "name": "Cannon",
+      "moves": [
+        { "kind": "slide", "vector": [1, 0], "symmetry": "all", "mode": "move" },
+        { "kind": "hop", "vector": [1, 0], "symmetry": "all", "mode": "capture" }
+      ]
+    }
+  },
+  "setup": { "placement": ["k....c", "......", "......", "......", "......", "C....K"] }
+}

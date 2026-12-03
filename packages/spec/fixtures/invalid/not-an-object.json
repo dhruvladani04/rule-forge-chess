@@ -1,0 +1,10 @@
+{
+  "description": "a JSON array instead of an object",
+  "expect": [
+    {
+      "code": "NOT_AN_OBJECT",
+      "path": ""
+    }
+  ],
+  "spec": [1, 2]
+}
