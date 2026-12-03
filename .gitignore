@@ -2,6 +2,8 @@
 specs/
 prompts/
 .claude/
+CLAUDE.md
+MEMORY.md
 
 # Dependencies
 node_modules/
