@@ -1,0 +1,29 @@
+{
+  "name": "@rf/validation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -b",
+    "typecheck": "tsc -b",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@rf/spec": "workspace:*",
+    "@rf/engine": "workspace:*"
+  },
+  "devDependencies": {
+    "@rf/config": "workspace:*",
+    "typescript": "~5.9.3",
+    "vitest": "^4.1.0"
+  }
+}

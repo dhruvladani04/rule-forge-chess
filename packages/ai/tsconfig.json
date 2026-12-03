@@ -1,0 +1,20 @@
+{
+  "extends": "@rf/config/tsconfig/library.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "dist/.tsbuildinfo",
+    "outDir": "dist",
+    "rootDir": "src"
+  },
+  "include": ["src"],
+  "references": [
+    {
+      "path": "../spec"
+    },
+    {
+      "path": "../engine"
+    },
+    {
+      "path": "../validation"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+/* Shared Tailwind v4 theme (CSS-first). Placeholder tokens: the design system lands in M5 (specs/12). */
+@theme {
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-accent: #3b6ea5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-surface: #111111;
+    --color-ink: #f2f2f2;
+  }
+}

@@ -1,0 +1,11 @@
+prototype/
+specs/
+prompts/
+.claude/
+pnpm-lock.yaml
+dist/
+.next/
+.turbo/
+packages/config/test/fixtures/
+LICENSE
+**/LICENSE
