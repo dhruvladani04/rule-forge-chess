@@ -1,0 +1,50 @@
+# Private working docs (kept local, not published)
+specs/
+prompts/
+.claude/
+
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build output and caches
+dist/
+build/
+out/
+.next/
+.turbo/
+.vercel/
+.wrangler/
+*.tsbuildinfo
+
+# Tests and coverage
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Environment and secrets (.env.example is committed)
+.env
+.env.*
+!.env.example
+.dev.vars
+*.pem
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Editor and OS files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.DS_Store
+Thumbs.db
+
+# Local tool state
+.serena/
+.codebase-guide/

@@ -1,29 +1,34 @@
-# RuleForge Chess (Stage 1 prototype)
+# RuleForge Chess
 
-Describe a chess rule in plain language, get a rulebook, validate it with self-play, and play it.
+Describe a chess rule in plain English, and RuleForge turns it into a tested, playable variant in seconds. Play it against the computer, a friend or a live audience, then share it and let others remix it.
 
-**Live demo:** [https://claude.ai/artifact/GUjwDVhKQ55wmtatBKR5sC](https://claude.ai/artifact/GUjwDVhKQ55wmtatBKR5sC)
+**Live prototype:** [https://claude.ai/artifact/GUjwDVhKQ55wmtatBKR5sC](https://claude.ai/artifact/GUjwDVhKQ55wmtatBKR5sC)
 
-## Files
-| File | Purpose |
+## Status
+- **Stage 1 (done):** a Claude artifact prototype, built at the Claude Community Fable 5.2 Build Day, Ahmedabad (30 Nov 2026). Code in [`prototype/`](prototype/).
+- **Stage 2 (in progress):** the full web platform, built spec-first with Claude Code. Progress is tracked in [`MEMORY.md`](MEMORY.md).
+
+## How the repo is organised
+| Path | What |
 | --- | --- |
-| `index.html`, `style.css` | Page shell and styles (adaptive board looks, light and dark themes) |
-| `engine.js` | Deterministic rules engine: spec validation, move generation, rule effects, AI opponent, self-play validation, rulebook generator |
-| `presets.js` | 5 ready-made variants and the offline "What if?" mods |
-| `app.js` | UI, game flow, AI rule creator (Claude via the artifact `sample` capability), visual editor, Game DNA |
-| `test-engine.js` | Node tests for the engine. Run `node test-engine.js` |
+| [`specs/`](specs/00-INDEX.md) | Product and technical specifications (source of truth) and ADRs |
+| [`prompts/`](prompts/00-how-to-use.md) | Claude Code prompts: kickoff plus one per milestone (M0 to M10) |
+| [`CLAUDE.md`](CLAUDE.md) | Working rules for Claude Code in this repo |
+| [`MEMORY.md`](MEMORY.md) | Decisions, current status, change log |
+| `claude-commands/` | Slash commands (`/implement-milestone`, `/update-memory`, `/spec-check`, `/new-adr`); the kickoff prompt moves them to `.claude/commands/` |
+| [`prototype/`](prototype/) | Stage 1 artifact source (engine, presets, UI, tests) |
 
 ## Core idea
-The AI never runs code. It writes a JSON rule spec; `engine.js` whitelists, validates and interprets it. Piece movement is built from "atoms" (leap or slide, a vector, a mirror setting, move/capture mode). Special rules (promotion, shapeshift, evolve, respawn), abilities (teleport, undo), board tiles (walls, hazards, portals) and win conditions are typed data.
+The AI invents rules; a deterministic engine decides what is legal. Models only ever produce a JSON rule spec, which is validated and then interpreted. No AI-generated code runs ([ADR-001](specs/adr/ADR-001-rules-as-data.md)).
 
-## Decisions carried over from the planning chat
-1. Web app first. 2. Four play modes planned (vs AI, local, online, audience). 3. Natural language and a visual editor edit the same spec.
-4. Unrestricted creativity with guardrails. 5. Hybrid: structured spec now, controlled extensions later. 6. Easy / Medium / Hard AI, balanced for speed.
-7. Adaptive autonomy: AI asks only when an ambiguity changes gameplay. 8. Combined studio plus balanced homepage. 9. Claude picks the stack; artifact first.
-10. Engine first, then product. 11. All five mechanic categories in the architecture. 12. Adaptive visual identity, light and dark. 13. Guest first, Google sign-in later.
-14. Community, remix and moderation are long-term.
+## Running the prototype
+Open `prototype/index.html` through any static server (`npx serve prototype`), or use the live link. Engine tests: `node prototype/test-engine.js`.
 
-## Prototype status
-Working: rule spec, engine, AI creator with clarifying questions and a repair pass, visual editor, rulebook, self-play validation, classic move-count check (20 / 400 / 8,902), Game DNA with versions and a local library, Human vs AI, two-player.
-Not simulated (needs a backend): accounts, online rooms, audience mode, public library, moderation, tournaments.
-Known limits: no check enforcement (capture the royal piece), no castling or en passant, the computer does not use abilities yet.
+## Building Stage 2
+See [`prompts/00-how-to-use.md`](prompts/00-how-to-use.md). Start with `prompts/01-kickoff.md` in Claude Code.
+
+## License
+`packages/spec` and `packages/engine`: MIT. Everything else: AGPL-3.0-only. See [ADR-006](specs/adr/ADR-006-open-source-licensing.md).
+
+## Author
+Dhruv Ladani · [GitHub](https://github.com/dhruvladani04) · [LinkedIn](https://linkedin.com/in/dhruv-ladani-a65578252/)
