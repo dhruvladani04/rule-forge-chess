@@ -1,0 +1,30 @@
+{
+  "name": "rule-forge-chess",
+  "private": true,
+  "type": "module",
+  "version": "0.0.0",
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@12.4.1",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "test": "turbo run test",
+    "lint": "eslint .",
+    "typecheck": "turbo run typecheck",
+    "e2e": "turbo run e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "pnpm --filter @rf/db migrate"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.2",
+    "turbo": "^2.11.13",
+    "typescript": "~5.9.3",
+    "@rf/config": "workspace:*",
+    "eslint": "^9.0.0"
+  },
+  "prettier": "@rf/config/prettier"
+}

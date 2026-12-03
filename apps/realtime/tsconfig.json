@@ -1,0 +1,10 @@
+{
+  "extends": "@rf/config/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["@cloudflare/workers-types/2023-07-01"]
+  },
+  "include": ["src"]
+}
