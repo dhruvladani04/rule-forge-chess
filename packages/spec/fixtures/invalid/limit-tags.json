@@ -1,0 +1,46 @@
+{
+  "description": "9 meta tags",
+  "expect": [
+    {
+      "code": "LIMIT_EXCEEDED",
+      "path": "meta.tags"
+    }
+  ],
+  "spec": {
+    "specVersion": 1,
+    "meta": {
+      "name": "Fixture base",
+      "tags": ["tag0", "tag1", "tag2", "tag3", "tag4", "tag5", "tag6", "tag7", "tag8"]
+    },
+    "board": {
+      "width": 5,
+      "height": 5
+    },
+    "pieces": {
+      "K": {
+        "name": "King",
+        "royal": true,
+        "moves": [
+          {
+            "kind": "leap",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      },
+      "R": {
+        "name": "Rook",
+        "moves": [
+          {
+            "kind": "slide",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      }
+    },
+    "setup": {
+      "placement": ["k...r", ".....", ".....", ".....", "R...K"]
+    }
+  }
+}

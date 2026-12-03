@@ -1,0 +1,7 @@
+{
+  // Next rewrites tsconfig.json on every build (re-adding .next/types), which races a parallel
+  // typecheck. This file is ours alone: typecheck never reads build output.
+  "extends": "./tsconfig.json",
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules", ".next"]
+}

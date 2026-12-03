@@ -1,0 +1,62 @@
+{
+  "description": "grant_ability of an undefined ability",
+  "expect": [
+    {
+      "code": "UNKNOWN_ABILITY",
+      "path": "triggers.0.do.0.grant_ability.ability"
+    }
+  ],
+  "spec": {
+    "specVersion": 1,
+    "meta": {
+      "name": "Fixture base"
+    },
+    "board": {
+      "width": 5,
+      "height": 5
+    },
+    "pieces": {
+      "K": {
+        "name": "King",
+        "royal": true,
+        "moves": [
+          {
+            "kind": "leap",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      },
+      "R": {
+        "name": "Rook",
+        "moves": [
+          {
+            "kind": "slide",
+            "vector": [1, 0],
+            "symmetry": "all"
+          }
+        ]
+      }
+    },
+    "setup": {
+      "placement": ["k...r", ".....", ".....", ".....", "R...K"]
+    },
+    "triggers": [
+      {
+        "id": "t0",
+        "on": {
+          "on_promote": true
+        },
+        "do": [
+          {
+            "grant_ability": {
+              "ability": "nope",
+              "side": "mover",
+              "uses": 1
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

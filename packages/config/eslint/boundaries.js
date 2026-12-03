@@ -15,6 +15,10 @@ export const ALLOWED_DEPS = {
   ui: ["spec", "engine"],
 };
 
+// Packages that may use only specific subpaths of an allowed dependency.
+// The engine stays zero-dependency: @rf/spec/core is Zod-free, bare @rf/spec is not (decided M1).
+export const SUBPATH_ONLY = { engine: { spec: ["core"] } };
+
 export const APP_PACKAGES = ["web", "realtime"];
 export const ALL_PACKAGES = Object.keys(ALLOWED_DEPS);
 
@@ -37,6 +41,11 @@ export function boundaryConfigs() {
                 group: forbidden.flatMap((p) => [`@rf/${p}`, `@rf/${p}/*`]),
                 message: `@rf/${pkg} may only import: ${ALLOWED_DEPS[pkg].map((p) => `@rf/${p}`).join(", ") || "nothing from @rf/*"} (specs/03 dependency rule).`,
               },
+              ...Object.entries(SUBPATH_ONLY[pkg] ?? {}).map(([dep, subpaths]) => ({
+                // A regex, because gitignore-style negation cannot re-include a subpath of an excluded root.
+                regex: `^@rf/${dep}(?!/(?:${subpaths.join("|")})$)(?:/.*)?$`,
+                message: `@rf/${pkg} may only import ${subpaths.map((s) => `@rf/${dep}/${s}`).join(", ")} from @rf/${dep} (specs/03).`,
+              })),
             ],
           },
         ],

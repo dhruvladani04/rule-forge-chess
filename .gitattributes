@@ -1,0 +1,5 @@
+# Keep LF everywhere (Prettier and Linux CI expect it), whatever core.autocrlf is set to locally.
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary

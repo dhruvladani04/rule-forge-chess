@@ -35,9 +35,24 @@ describe("dependency boundaries (specs/03)", () => {
     expect(messages.some((m) => m.ruleId === "import-x/no-restricted-paths")).toBe(true);
   });
 
-  it("M0: engine importing only @rf/spec is clean", async () => {
+  it("M0: engine importing @rf/spec/core is clean (was bare @rf/spec before M1)", async () => {
     const messages = await lintAs("engine-ok.ts", "packages/engine/src/x.ts");
     expect(messages.filter((m) => m.severity === 2)).toEqual([]);
+  });
+
+  it("M1: engine importing bare @rf/spec (Zod) is an error", async () => {
+    const messages = await lintAs("engine-imports-spec-full.ts", "packages/engine/src/x.ts");
+    expect(messages.some((m) => m.ruleId === "no-restricted-imports")).toBe(true);
+  });
+
+  it("M1: engine importing @rf/spec/core is clean", async () => {
+    const messages = await lintAs("engine-imports-spec-core.ts", "packages/engine/src/x.ts");
+    expect(messages.filter((m) => m.severity === 2)).toEqual([]);
+  });
+
+  it("M1: Math.random inside @rf/spec core is an error", async () => {
+    const messages = await lintAs("engine-math-random.ts", "packages/spec/src/core/x.ts");
+    expect(messages.some((m) => m.ruleId === "no-restricted-properties")).toBe(true);
   });
 
   it("M0: validation may import engine and spec", async () => {

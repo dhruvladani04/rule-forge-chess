@@ -1,0 +1,227 @@
+{
+  "specVersion": 1,
+  "meta": {
+    "name": "Everything at once",
+    "description": "Exercises every v1 section.",
+    "tags": ["test", "all_mechanics"],
+    "theme": "experimental",
+    "language": "en"
+  },
+  "board": {
+    "width": 8,
+    "height": 8,
+    "mask": [
+      " ...... ",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      "........",
+      " ...... "
+    ],
+    "tiles": [
+      { "kind": "wall", "at": ["d4"] },
+      { "kind": "hazard", "at": ["e5"] },
+      { "kind": "portal", "pairId": "p1", "at": ["c3", "f6"] },
+      { "kind": "promotion_zone", "at": ["b8", "c8"], "owner": "white" },
+      { "kind": "slow", "at": ["d5"] },
+      { "kind": "shield", "at": ["e4"] },
+      { "kind": "spawn", "at": ["b1"], "owner": "white" },
+      { "id": "altar", "kind": "custom", "at": ["g4"] }
+    ]
+  },
+  "pieces": {
+    "K": {
+      "name": "King",
+      "royal": true,
+      "moves": [
+        { "kind": "leap", "vector": [1, 1], "symmetry": "all" },
+        { "kind": "leap", "vector": [1, 0], "symmetry": "all" }
+      ]
+    },
+    "P": {
+      "name": "Pawn",
+      "tags": ["infantry"],
+      "canPromote": true,
+      "moves": [
+        { "kind": "leap", "vector": [0, 1], "mode": "move" },
+        {
+          "kind": "leap",
+          "vector": [0, 2],
+          "mode": "move",
+          "pathClear": true,
+          "conditions": [{ "first_move": true }, { "on_rank": [2] }]
+        },
+        {
+          "kind": "leap",
+          "vector": [1, 1],
+          "symmetry": "x",
+          "mode": "capture",
+          "conditions": [{ "not": { "on_tile": "shield" } }]
+        }
+      ]
+    },
+    "W": {
+      "name": "Wizard",
+      "symbol": "🧙",
+      "icon": "wizard_01",
+      "value": 6,
+      "immune": { "capturedBy": ["P"], "onTiles": ["shield"] },
+      "moves": [
+        {
+          "kind": "slide",
+          "vector": [1, 1],
+          "symmetry": "all",
+          "range": 3,
+          "jump": true,
+          "captureStyle": "jump_over"
+        },
+        {
+          "kind": "hop",
+          "vector": [0, 1],
+          "symmetry": "y",
+          "mode": "both",
+          "conditions": [
+            { "ply_parity": "even" },
+            { "min_ply": 4 },
+            { "has_tag": "infantry" },
+            { "not": { "not": { "adjacent_friend": "*" } } }
+          ]
+        },
+        { "kind": "leap", "vector": [2, 0], "symmetry": "x", "captureStyle": "withdraw" },
+        {
+          "kind": "leap",
+          "vector": [3, 1],
+          "symmetry": "all",
+          "mode": "move",
+          "captureStyle": "none"
+        }
+      ]
+    },
+    "G": { "name": "Golem", "moves": [{ "kind": "leap", "vector": [1, 0], "symmetry": "all" }] }
+  },
+  "setup": {
+    "placement": {
+      "pieces": [
+        { "at": "e1", "piece": "K", "side": "white" },
+        { "at": "e8", "piece": "K", "side": "black" },
+        { "at": "a2", "piece": "P", "side": "white" },
+        { "at": "a7", "piece": "P", "side": "black" },
+        { "at": "c1", "piece": "W", "side": "white" },
+        { "at": "c8", "piece": "W", "side": "black" }
+      ]
+    },
+    "mirror": "none"
+  },
+  "turn": { "movesPerTurn": 2, "firstTurnMoves": 1, "mustCapture": false, "passAllowed": true },
+  "rules": [
+    { "type": "promotion", "pieces": ["P"], "to": ["W", "G"], "zone": "tiles" },
+    { "type": "check", "enforce": true },
+    { "type": "castling", "royal": "K", "partner": "G" },
+    { "type": "en_passant", "pieces": ["P"] }
+  ],
+  "triggers": [
+    {
+      "id": "every",
+      "label": "Every 5",
+      "on": { "every_plies": 5, "offset": 1 },
+      "if": [{ "side_to_move": "white" }, { "ply_gte": 2 }, { "random": { "p": 0.5 } }],
+      "do": [{ "transform": { "from": "*", "to": "G", "scope": "both", "select": "random" } }],
+      "limit": { "perGame": 3, "perSide": 2 }
+    },
+    {
+      "id": "cap",
+      "on": { "on_capture": { "by": "W", "of": "*" } },
+      "do": [{ "respawn": { "piece": "trigger_piece", "delayTurns": 2, "at": "spawn_tile" } }]
+    },
+    {
+      "id": "mv",
+      "on": { "on_move": { "piece": "P" } },
+      "do": [{ "spawn": { "piece": "G", "side": "mover", "at": ["b1", "g1"], "count": 1 } }]
+    },
+    {
+      "id": "enter",
+      "on": { "on_enter_tile": { "kind": "custom", "tile": "altar" } },
+      "do": [{ "remove": { "scope": "opponent", "piece": "G", "select": "weakest" } }]
+    },
+    {
+      "id": "promo",
+      "on": { "on_promote": true },
+      "do": [{ "merge": { "a": "G", "b": "G", "into": "W" } }]
+    },
+    {
+      "id": "count",
+      "on": { "on_piece_count": { "side": "black", "piece": "P", "lte": 0 } },
+      "if": [{ "piece_count": { "side": "white", "gte": 2 } }],
+      "do": [{ "split": { "piece": "W", "into": ["G", "G"] } }]
+    },
+    {
+      "id": "start",
+      "on": { "on_turn_start": true },
+      "do": [{ "tile": { "op": "add", "kind": "hazard", "at": "random_empty", "count": 1 } }]
+    },
+    {
+      "id": "lost",
+      "on": {
+        "on_piece_lost": { "piece": "P", "side": "any", "cause": ["capture", "hazard", "effect"] }
+      },
+      "do": [
+        { "grant_ability": { "ability": "freeze", "side": "opponent", "uses": 1 } },
+        { "swap_rule_phase": { "phase": "storm" } },
+        { "message": { "text": "A pawn fell." } }
+      ]
+    }
+  ],
+  "abilities": [
+    {
+      "id": "teleport",
+      "label": "Blink",
+      "kind": "teleport",
+      "pieces": "*",
+      "target": "own_half",
+      "uses": 1
+    },
+    { "id": "undo", "kind": "undo" },
+    {
+      "id": "swap",
+      "kind": "swap",
+      "pieces": ["W"],
+      "target": "enemy_piece",
+      "uses": 2,
+      "cooldownTurns": 3
+    },
+    { "id": "freeze", "kind": "freeze", "target": "enemy_piece", "params": { "turns": 2 } },
+    {
+      "id": "summon",
+      "kind": "summon",
+      "target": "empty",
+      "params": { "piece": "G" },
+      "consumesTurn": false
+    },
+    { "id": "double", "kind": "double_move", "consumesTurn": false }
+  ],
+  "win": [
+    { "checkmate": true },
+    { "capture_royal": true },
+    { "reach": { "piece": "K", "zone": ["d8", "e8"] } },
+    { "capture_count": 6 },
+    { "control": { "squares": ["d5", "e5"], "turns": 2 } },
+    { "survive": { "side": "black", "plies": 120 } }
+  ],
+  "draw": { "maxPlies": 400, "repetition": null, "noMoves": "lose", "stalemate": "lose" },
+  "phases": [
+    {
+      "id": "storm",
+      "pieces": {
+        "G": {
+          "name": "Storm golem",
+          "moves": [{ "kind": "slide", "vector": [1, 0], "symmetry": "all", "range": 2 }]
+        }
+      },
+      "rules": [{ "type": "check", "enforce": false }],
+      "win": [{ "eliminate": true }, { "last_piece_standing": "W" }]
+    }
+  ],
+  "players": 2
+}

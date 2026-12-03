@@ -5,7 +5,8 @@ import react from "eslint-plugin-react";
 import globals from "globals";
 import { boundaryConfigs } from "./boundaries.js";
 
-const ENGINE_FILES = ["packages/engine/src/**/*.ts"];
+// Deterministic code: the engine and the Zod-free spec core it imports.
+const ENGINE_FILES = ["packages/engine/src/**/*.ts", "packages/spec/src/core/**/*.ts"];
 
 export default tseslint.config(
   {
@@ -32,6 +33,10 @@ export default tseslint.config(
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
       "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/no-unused-vars": [
+        "error",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", ignoreRestSiblings: true },
+      ],
     },
   },
   ...boundaryConfigs(),
