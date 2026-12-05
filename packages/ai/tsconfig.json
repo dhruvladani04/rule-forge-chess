@@ -3,18 +3,10 @@
   "compilerOptions": {
     "tsBuildInfoFile": "dist/.tsbuildinfo",
     "outDir": "dist",
-    "rootDir": "src"
+    "rootDir": "src",
+    "lib": ["ES2022", "DOM"],
+    "types": ["node"]
   },
   "include": ["src"],
-  "references": [
-    {
-      "path": "../spec"
-    },
-    {
-      "path": "../engine"
-    },
-    {
-      "path": "../validation"
-    }
-  ]
+  "references": [{ "path": "../spec" }, { "path": "../engine" }, { "path": "../validation" }]
 }

@@ -1,0 +1,85 @@
+{
+  "source": "Recorded live on 2026-12-05 by scripts/record-fixtures.mjs; keys scrubbed, header values not stored.",
+  "provider": "jev",
+  "call": "decide",
+  "args": [
+    {
+      "model": "jev-1.14.0",
+      "input": "Player request to a chess-variant editor: Knights should move like camels, a (1,3) leap.",
+      "questions": {
+        "intent": {
+          "type": "choice",
+          "instructions": "What does the player want?",
+          "criteria": {
+            "edit": "Change the current variant",
+            "explain": "Explain a rule",
+            "off_topic": "Not about chess rules"
+          }
+        },
+        "ambiguous": {
+          "type": "noul",
+          "instructions": "Is the request missing a gameplay-changing detail?"
+        },
+        "complexity": {
+          "type": "score",
+          "instructions": "How much of the rules does this change?",
+          "criteria": [
+            "one simple edit",
+            "several rules or a new piece",
+            "a new mechanic or whole variant"
+          ]
+        }
+      }
+    }
+  ],
+  "exchanges": [
+    {
+      "request": {
+        "url": "https://api.typesafe.ai/v1/systemone",
+        "method": "POST",
+        "headerNames": ["authorization", "content-type"],
+        "body": {
+          "model": "jev-1.14.0",
+          "state": "Player request to a chess-variant editor: Knights should move like camels, a (1,3) leap.",
+          "questions": {
+            "intent": {
+              "type": "choice",
+              "instructions": "What does the player want?",
+              "criteria": {
+                "edit": "Change the current variant",
+                "explain": "Explain a rule",
+                "off_topic": "Not about chess rules"
+              }
+            },
+            "ambiguous": {
+              "type": "noul",
+              "instructions": "Is the request missing a gameplay-changing detail?"
+            },
+            "complexity": {
+              "type": "score",
+              "instructions": "How much of the rules does this change?",
+              "criteria": [
+                "one simple edit",
+                "several rules or a new piece",
+                "a new mechanic or whole variant"
+              ]
+            }
+          }
+        }
+      },
+      "response": {
+        "status": 401,
+        "body": {
+          "detail": {
+            "error_type": "authentication_error",
+            "message": "Cannot authenticate with the server. Please check your API key and try again."
+          }
+        }
+      }
+    }
+  ],
+  "error": {
+    "kind": "auth",
+    "status": 401
+  }
+}

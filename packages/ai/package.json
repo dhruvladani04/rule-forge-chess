@@ -10,20 +10,35 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/ssrf.d.ts",
+      "default": "./dist/server/ssrf.js"
+    },
+    "./eval": {
+      "types": "./dist/eval/harness.d.ts",
+      "default": "./dist/eval/harness.js"
     }
   },
   "scripts": {
     "build": "tsc -b",
-    "typecheck": "tsc -b",
-    "test": "vitest run"
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "gen:prompts": "node scripts/gen-prompts.mjs",
+    "eval:ai": "tsc -b && node --env-file-if-exists=../../.env scripts/eval.mjs",
+    "decision-smoke": "node --env-file-if-exists=../../.env scripts/decision-smoke.mjs",
+    "record-fixtures": "node --env-file-if-exists=../../.env scripts/record-fixtures.mjs"
   },
   "dependencies": {
     "@rf/spec": "workspace:*",
     "@rf/engine": "workspace:*",
-    "@rf/validation": "workspace:*"
+    "@rf/validation": "workspace:*",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@rf/config": "workspace:*",
+    "@types/node": "^22.0.0",
+    "fake-indexeddb": "^6.0.0",
     "typescript": "~5.9.3",
     "vitest": "^4.1.0"
   }

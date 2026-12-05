@@ -67,6 +67,13 @@ describe("dependency boundaries (specs/03)", () => {
     expect(messages.some((m) => m.ruleId === "no-restricted-properties")).toBe(true);
   });
 
+  it("M4: @rf/ai stays isomorphic: node:* imports only under src/server", async () => {
+    const bad = await lintAs("ai-imports-node.ts", "packages/ai/src/x.ts");
+    expect(bad.some((m) => m.ruleId === "import-x/no-nodejs-modules")).toBe(true);
+    const ok = await lintAs("ai-imports-node.ts", "packages/ai/src/server/x.ts");
+    expect(ok.filter((m) => m.severity === 2)).toEqual([]);
+  });
+
   it("M0: validation may import engine and spec", async () => {
     const messages = await lintAs("validation-ok.ts", "packages/validation/src/x.ts");
     expect(messages.filter((m) => m.severity === 2)).toEqual([]);
