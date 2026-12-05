@@ -1,0 +1,14 @@
+{
+  "engineVersion": "0.1.0",
+  "perft": {
+    "classic": [20, 400, 8902],
+    "camel_charge": [20, 400, 9024],
+    "shapeshifters": [20, 400, 8902],
+    "portal_garden": [16, 253, 4292],
+    "pocket_amazons": [9, 81, 1062],
+    "rule_roulette": [20, 400, 8902],
+    "king_of_the_hill": [20, 400, 8902],
+    "merge_masters": [20, 400, 8902],
+    "classic_prototype": [20, 400, 8902]
+  }
+}
