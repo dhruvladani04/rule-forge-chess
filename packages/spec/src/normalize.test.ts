@@ -30,6 +30,11 @@ describe("FR-SPEC-1/2: schema and defaults", () => {
     expect(spec?.win).toBeUndefined();
   });
 
+  it("FR-SPEC-2: meta.drawishByDesign is optional and absent by default (keeps hashes stable)", () => {
+    expect(normalize({}).spec?.meta.drawishByDesign).toBeUndefined();
+    expect(normalize({ meta: { drawishByDesign: true } }).spec?.meta.drawishByDesign).toBe(true);
+  });
+
   it("FR-SPEC-2: atom defaults are filled", () => {
     const { spec } = normalize({ pieces: { R: { moves: [{ kind: "slide", vector: [1, 0] }] } } });
     expect(spec?.pieces.R?.moves[0]).toEqual({

@@ -10,12 +10,25 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./worker": {
+      "types": "./dist/worker/web-worker.d.ts",
+      "default": "./dist/worker/web-worker.js"
+    },
+    "./node-worker": {
+      "types": "./dist/worker/node-worker.d.ts",
+      "default": "./dist/worker/node-worker.js"
+    },
+    "./protocol": {
+      "types": "./dist/worker/protocol.d.ts",
+      "default": "./dist/worker/protocol.js"
     }
   },
   "scripts": {
     "build": "tsc -b",
-    "typecheck": "tsc -b",
-    "test": "vitest run"
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "tournament": "node scripts/tournament.mjs"
   },
   "dependencies": {
     "@rf/spec": "workspace:*",
@@ -24,6 +37,7 @@
   "devDependencies": {
     "@rf/config": "workspace:*",
     "typescript": "~5.9.3",
-    "vitest": "^4.1.0"
+    "vitest": "^4.1.0",
+    "@types/node": "^22.0.0"
   }
 }

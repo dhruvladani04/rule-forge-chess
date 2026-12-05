@@ -26,6 +26,23 @@ jobs:
       - run: pnpm build
       - run: pnpm test
 
+  deep:
+    # 10,000-case property test + deep check of every preset, on every PR (decided M3).
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm --filter @rf/validation test:deep
+        env:
+          RF_PROPERTY_RUNS: "10000"
+
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 5

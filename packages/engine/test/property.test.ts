@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { normalize } from "@rf/spec";
-import { arbitraryRuleSpec } from "@rf/spec/arbitrary";
+import { arbitraryPlayableSpec } from "@rf/spec/arbitrary";
 import { describe, expect, it } from "vitest";
 import {
   TILE,
@@ -64,52 +64,6 @@ function checkInvariants(rules: CompiledRules, s: GameState): void {
   }
 }
 
-/** The parts of a generated spec that makePlayable reshapes. */
-interface GenSpec {
-  board: { width: number; height: number; tiles: { at: string[] }[] };
-  pieces: Record<string, { royal?: boolean }>;
-  setup: { placement: { pieces: { at: string; piece: string; side: string }[] } };
-  abilities: { kind: string; target?: string }[];
-  rules: { type: string; enforce?: boolean }[];
-  win?: unknown[];
-}
-
-/**
- * The generator guarantees schema-valid specs; engine compile adds semantic rules (07 §L1). Repair the
- * common semantic failures so most generated specs are actually played: both sides get a piece,
- * tiles under starting pieces are removed, swap targets a piece, and royal-dependent wins fall back
- * to elimination when a side lacks a royal.
- */
-function makePlayable(raw: Record<string, unknown>): GenSpec {
-  const spec = structuredClone(raw) as unknown as GenSpec;
-  const list = spec.setup.placement.pieces;
-  const ids = Object.keys(spec.pieces);
-  const files = "abcdefgh";
-  for (const side of ["white", "black"]) {
-    if (!list.some((p) => p.side === side)) {
-      const rank = side === "white" ? 1 : spec.board.height;
-      for (let f = 0; f < spec.board.width; f++) {
-        const at = `${files[f]}${rank}`;
-        if (!list.some((p) => p.at === at)) {
-          list.push({ at, piece: ids[0] as string, side });
-          break;
-        }
-      }
-    }
-  }
-  const occupied = new Set(list.map((p) => p.at));
-  spec.board.tiles = spec.board.tiles.filter((t) => !t.at.some((a) => occupied.has(a)));
-  for (const a of spec.abilities) if (a.kind === "swap") a.target = "enemy_piece";
-  const royalSides = new Set(list.filter((p) => spec.pieces[p.piece]?.royal).map((p) => p.side));
-  if (royalSides.size < 2) {
-    spec.win = [{ eliminate: true }];
-    spec.rules = spec.rules
-      .filter((r) => r.type !== "check")
-      .concat([{ type: "check", enforce: false }]);
-  }
-  return spec;
-}
-
 /** mulberry32 for picking moves. */
 const rand = (seed: number) => () => {
   seed = (seed + 0x6d2b79f5) >>> 0;
@@ -124,8 +78,8 @@ describe("FR-ENG-19/23: property tests on generated specs (07 invariants)", () =
     let compiled = 0;
     let plies = 0;
     fc.assert(
-      fc.property(arbitraryRuleSpec(), fc.integer({ min: 1, max: 1e9 }), (raw, pickSeed) => {
-        const n = normalize(makePlayable(raw));
+      fc.property(arbitraryPlayableSpec(), fc.integer({ min: 1, max: 1e9 }), (raw, pickSeed) => {
+        const n = normalize(raw);
         if (!n.spec)
           throw new Error(`generator produced an invalid spec: ${JSON.stringify(n.errors)}`);
         const c = compile(n.spec);
