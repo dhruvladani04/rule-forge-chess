@@ -1,0 +1,110 @@
+{
+  "source": "Handwritten from https://platform.openai.com/docs/api-reference/chat and OpenRouter's /api/v1/models docs (no keys available; not recorded).",
+  "complete_ok": {
+    "status": 200,
+    "body": {
+      "id": "chatcmpl-1",
+      "object": "chat.completion",
+      "model": "gpt-test-2026-11-01",
+      "choices": [
+        {
+          "index": 0,
+          "message": { "role": "assistant", "content": "{\"answer\":\"pong\"}", "refusal": null },
+          "finish_reason": "stop"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 40,
+        "completion_tokens": 8,
+        "prompt_tokens_details": { "cached_tokens": 32 }
+      }
+    }
+  },
+  "refusal": {
+    "status": 200,
+    "body": {
+      "choices": [
+        {
+          "message": { "role": "assistant", "content": null, "refusal": "I can't help with that." },
+          "finish_reason": "stop"
+        }
+      ]
+    }
+  },
+  "content_filter": {
+    "status": 200,
+    "body": {
+      "choices": [
+        { "message": { "role": "assistant", "content": "" }, "finish_reason": "content_filter" }
+      ]
+    }
+  },
+  "list_openai": {
+    "status": 200,
+    "body": { "object": "list", "data": [{ "id": "gpt-test", "object": "model" }] }
+  },
+  "list_openrouter": {
+    "status": 200,
+    "body": {
+      "data": [
+        {
+          "id": "vendor/model-x",
+          "name": "Vendor: Model X",
+          "context_length": 128000,
+          "pricing": { "prompt": "0.0000005", "completion": "0.0000015" },
+          "supported_parameters": ["response_format", "structured_outputs", "max_tokens"]
+        }
+      ]
+    }
+  },
+  "error_auth": {
+    "status": 401,
+    "body": {
+      "error": {
+        "message": "Incorrect API key provided: sk-abc12***************wxyz.",
+        "type": "invalid_request_error",
+        "code": "invalid_api_key"
+      }
+    }
+  },
+  "error_quota": {
+    "status": 429,
+    "body": {
+      "error": {
+        "message": "You exceeded your current quota, please check your plan and billing details.",
+        "type": "insufficient_quota",
+        "code": "insufficient_quota"
+      }
+    }
+  },
+  "error_rate": {
+    "status": 429,
+    "headers": { "retry-after": "1" },
+    "body": {
+      "error": {
+        "message": "Rate limit reached for requests",
+        "type": "requests",
+        "code": "rate_limit_exceeded"
+      }
+    }
+  },
+  "error_model": {
+    "status": 404,
+    "body": {
+      "error": {
+        "message": "The model `gpt-nope` does not exist or you do not have access to it.",
+        "type": "invalid_request_error",
+        "code": "model_not_found"
+      }
+    }
+  },
+  "error_response_format": {
+    "status": 400,
+    "body": {
+      "error": {
+        "message": "response_format json_schema is not supported by this server",
+        "type": "invalid_request_error"
+      }
+    }
+  }
+}

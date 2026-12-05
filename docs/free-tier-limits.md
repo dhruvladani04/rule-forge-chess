@@ -26,6 +26,16 @@ Checked on **2026-12-03** (M0), from web search results. Free-tier limits change
 - The legality check runs a lighter pipeline (execute, tiles, triggers, respawns) for trigger-heavy rulesets; that cut the worst case roughly 5× during M2.
 - **Verdict:** typical presets fit the 10 ms Workers Free limit with margin on a fast laptop, but complex trigger-heavy variants can exceed it, and Workers CPUs are slower. Re-measure on a real Free-plan deploy in M7. Mitigation ready: the room validates only the proposed move (one legality simulation) instead of generating the full legal list, which is far cheaper.
 
+## Measured AI cost per rule generation (M4, 2026-12-05)
+
+AI calls are paid by each user's own key (bring your own key), so they cost the platform nothing unless the platform trial is switched on (`PLATFORM_TRIAL_ENABLED`, off by default; Q11). Measured with `gemini-3.8-flash` ($0.75 / $3.75 per 1M input / output tokens) over the 150-request eval, full pipeline:
+
+- **Per request:** median $0.0165, p95 $0.032, max for a refused request $0.0004.
+- **By complexity (median / p95):** simple edit $0.015 / $0.020; several rules or a new piece $0.016 / $0.021; new mechanic or whole variant $0.018 / $0.036.
+- **Trial budget example:** 5 generations per visitor per day (the default quota) ≈ $0.08 per active visitor per day at the median, $0.16 at p95.
+- `gemini-3.1-pro-preview` costs about 3.5× more per request (median $0.057 on a 20-request smoke) for no gain in validity.
+- Decision models (optional, server only) cost well under $0.001 per request (Jev $0.042 / 1M input tokens, Gemini Decision $0.10 / 1M input, unverified).
+
 ## Threats to our design
 
 1. **Server-side `legalMoves` vs 10 ms CPU (high).** ADR-003 has the room's Durable Object run the engine on every move. A worst-case position (large board, slides, triggers, check enforcement) may exceed 10 ms. Mitigations if it does: (a) cap board and rule complexity for online play, (b) the server validates the one proposed move rather than generating all moves (check enforcement still needs an attack scan), (c) move to Workers Paid ($5/month, 30 s CPU). Benchmark in M2 (already an acceptance item) and again on a real deploy in M7.

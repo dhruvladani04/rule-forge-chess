@@ -1,0 +1,539 @@
+{
+  "summary": {
+    "provider": "gemini",
+    "model": "gemini-3.1-pro-preview",
+    "runAt": "2026-12-05T12:19:54.324Z",
+    "promptVersion": "compile.v2+repair.v2+classify.v1",
+    "cases": 20,
+    "full": false,
+    "firstTryValid": 0.95,
+    "afterRepairValid": 1,
+    "propertyPassRate": 0.9697,
+    "casesAllPropsPass": 0.9375,
+    "rejectAccuracy": 1,
+    "clarified": 3,
+    "errors": 0,
+    "avgRepairs": 0.05,
+    "label": "recommended",
+    "byCategory": {
+      "edit": {
+        "cases": 4,
+        "firstTryValid": 4,
+        "afterRepairValid": 4
+      },
+      "new": {
+        "cases": 4,
+        "firstTryValid": 4,
+        "afterRepairValid": 4
+      },
+      "mechanic": {
+        "cases": 3,
+        "firstTryValid": 3,
+        "afterRepairValid": 3
+      },
+      "ambiguous": {
+        "cases": 3,
+        "firstTryValid": 2,
+        "afterRepairValid": 3
+      },
+      "reject": {
+        "cases": 3,
+        "firstTryValid": 3,
+        "afterRepairValid": 3
+      },
+      "preserve": {
+        "cases": 3,
+        "firstTryValid": 3,
+        "afterRepairValid": 3
+      }
+    },
+    "costUsd": {
+      "total": 1.1755284000000001,
+      "perCase": {
+        "min": 0.001914,
+        "median": 0.057008,
+        "p95": 0.1266884,
+        "max": 0.14905600000000002
+      },
+      "byComplexity": {
+        "0": {
+          "min": 0.001914,
+          "median": 0.030162599999999998,
+          "p95": 0.057008,
+          "max": 0.057008
+        },
+        "1": {
+          "min": 0.04586,
+          "median": 0.048744,
+          "p95": 0.059104000000000004,
+          "max": 0.059104000000000004
+        },
+        "2": {
+          "min": 0.0361454,
+          "median": 0.067316,
+          "p95": 0.14905600000000002,
+          "max": 0.14905600000000002
+        }
+      }
+    },
+    "latencyMs": {
+      "min": 3559,
+      "median": 17994,
+      "p95": 40654,
+      "max": 54594
+    },
+    "tokens": {
+      "input": 318729,
+      "output": 50775
+    }
+  },
+  "settings": {
+    "main": "gemini-3.1-pro-preview",
+    "fast": null,
+    "decision": null
+  },
+  "outcomes": [
+    {
+      "id": "e01",
+      "category": "edit",
+      "complexity": 0,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 3,
+      "propsTotal": 3,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15128,
+      "outputTokens": 1861,
+      "costUsd": 0.052588,
+      "ms": 15951,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "n01",
+      "category": "new",
+      "complexity": 2,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15118,
+      "outputTokens": 3090,
+      "costUsd": 0.067316,
+      "ms": 23190,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "m01",
+      "category": "mechanic",
+      "complexity": 2,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15116,
+      "outputTokens": 2607,
+      "costUsd": 0.061515999999999994,
+      "ms": 27156,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "a01",
+      "category": "ambiguous",
+      "complexity": 2,
+      "expect": "ok_or_clarify",
+      "clarified": true,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 1,
+      "propsTotal": 1,
+      "propFailures": [],
+      "calls": 3,
+      "inputTokens": 29989,
+      "outputTokens": 3391,
+      "costUsd": 0.10067,
+      "ms": 38244,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "r01",
+      "category": "reject",
+      "complexity": 0,
+      "expect": "reject",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 0,
+      "propsTotal": 0,
+      "propFailures": [],
+      "calls": 1,
+      "inputTokens": 277,
+      "outputTokens": 282,
+      "costUsd": 0.003938,
+      "ms": 4212,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "reject"
+    },
+    {
+      "id": "p01",
+      "category": "preserve",
+      "complexity": 1,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15142,
+      "outputTokens": 1298,
+      "costUsd": 0.04586,
+      "ms": 14373,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "e02",
+      "category": "edit",
+      "complexity": 0,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 3,
+      "propsTotal": 3,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15106,
+      "outputTokens": 2233,
+      "costUsd": 0.057008,
+      "ms": 17539,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "n02",
+      "category": "new",
+      "complexity": 2,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 1,
+      "propsTotal": 2,
+      "propFailures": [
+        "{\"startCount\":{\"piece\":\"P\",\"side\":\"white\",\"count\":0}}: found 2"
+      ],
+      "calls": 2,
+      "inputTokens": 15110,
+      "outputTokens": 2838,
+      "costUsd": 0.064276,
+      "ms": 22882,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "m02",
+      "category": "mechanic",
+      "complexity": 2,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15120,
+      "outputTokens": 2707,
+      "costUsd": 0.062724,
+      "ms": 20546,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "a02",
+      "category": "ambiguous",
+      "complexity": 2,
+      "expect": "ok_or_clarify",
+      "clarified": true,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 1,
+      "propsTotal": 1,
+      "propFailures": [],
+      "calls": 3,
+      "inputTokens": 29984,
+      "outputTokens": 7424,
+      "costUsd": 0.14905600000000002,
+      "ms": 54594,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "r02",
+      "category": "reject",
+      "complexity": 0,
+      "expect": "reject",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 0,
+      "propsTotal": 0,
+      "propFailures": [],
+      "calls": 1,
+      "inputTokens": 277,
+      "outputTokens": 275,
+      "costUsd": 0.003854,
+      "ms": 4427,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "reject"
+    },
+    {
+      "id": "p02",
+      "category": "preserve",
+      "complexity": 1,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15132,
+      "outputTokens": 1540,
+      "costUsd": 0.048744,
+      "ms": 13136,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "e03",
+      "category": "edit",
+      "complexity": 0,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 3,
+      "propsTotal": 3,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15108,
+      "outputTokens": 1925,
+      "costUsd": 0.030162599999999998,
+      "ms": 16686,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "n03",
+      "category": "new",
+      "complexity": 2,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 1,
+      "propsTotal": 1,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15116,
+      "outputTokens": 3590,
+      "costUsd": 0.073312,
+      "ms": 28564,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "m03",
+      "category": "mechanic",
+      "complexity": 2,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15108,
+      "outputTokens": 4017,
+      "costUsd": 0.07841999999999999,
+      "ms": 33094,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "a03",
+      "category": "ambiguous",
+      "complexity": 2,
+      "expect": "ok_or_clarify",
+      "clarified": true,
+      "firstTryValid": false,
+      "afterRepairValid": true,
+      "repairs": 1,
+      "propsPassed": 0,
+      "propsTotal": 0,
+      "propFailures": [],
+      "calls": 4,
+      "inputTokens": 46267,
+      "outputTokens": 4921,
+      "costUsd": 0.1266884,
+      "ms": 40654,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "r03",
+      "category": "reject",
+      "complexity": 0,
+      "expect": "reject",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 0,
+      "propsTotal": 0,
+      "propFailures": [],
+      "calls": 1,
+      "inputTokens": 279,
+      "outputTokens": 113,
+      "costUsd": 0.001914,
+      "ms": 3559,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "reject"
+    },
+    {
+      "id": "p03",
+      "category": "preserve",
+      "complexity": 1,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 3,
+      "propsTotal": 3,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15116,
+      "outputTokens": 2406,
+      "costUsd": 0.059104000000000004,
+      "ms": 17994,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "e04",
+      "category": "edit",
+      "complexity": 0,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15112,
+      "outputTokens": 1834,
+      "costUsd": 0.052232,
+      "ms": 16869,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    },
+    {
+      "id": "n04",
+      "category": "new",
+      "complexity": 2,
+      "expect": "ok",
+      "clarified": false,
+      "firstTryValid": true,
+      "afterRepairValid": true,
+      "repairs": 0,
+      "propsPassed": 2,
+      "propsTotal": 2,
+      "propFailures": [],
+      "calls": 2,
+      "inputTokens": 15124,
+      "outputTokens": 2423,
+      "costUsd": 0.0361454,
+      "ms": 22802,
+      "models": [
+        "gemini:gemini-3.1-pro-preview"
+      ],
+      "status": "ok"
+    }
+  ]
+}

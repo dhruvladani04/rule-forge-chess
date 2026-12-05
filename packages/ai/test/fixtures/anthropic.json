@@ -1,0 +1,90 @@
+{
+  "source": "Handwritten from https://docs.anthropic.com/en/api/messages and /en/api/errors (no key available; not recorded).",
+  "complete_ok": {
+    "status": 200,
+    "body": {
+      "id": "msg_1",
+      "type": "message",
+      "role": "assistant",
+      "model": "claude-test-model-20261201",
+      "content": [
+        {
+          "type": "tool_use",
+          "id": "toolu_1",
+          "name": "submit_result",
+          "input": { "answer": "pong" }
+        }
+      ],
+      "stop_reason": "tool_use",
+      "usage": {
+        "input_tokens": 30,
+        "cache_read_input_tokens": 100,
+        "cache_creation_input_tokens": 0,
+        "output_tokens": 12
+      }
+    }
+  },
+  "complete_text": {
+    "status": 200,
+    "body": {
+      "model": "claude-test-model",
+      "content": [{ "type": "text", "text": "Rooks slide in straight lines." }],
+      "stop_reason": "end_turn",
+      "usage": { "input_tokens": 10, "output_tokens": 7 }
+    }
+  },
+  "refusal": {
+    "status": 200,
+    "body": {
+      "content": [],
+      "stop_reason": "refusal",
+      "usage": { "input_tokens": 10, "output_tokens": 0 }
+    }
+  },
+  "list_ok": {
+    "status": 200,
+    "body": {
+      "data": [{ "type": "model", "id": "claude-test-model", "display_name": "Claude Test" }],
+      "has_more": false
+    }
+  },
+  "error_auth": {
+    "status": 401,
+    "body": {
+      "type": "error",
+      "error": { "type": "authentication_error", "message": "invalid x-api-key" }
+    }
+  },
+  "error_rate": {
+    "status": 429,
+    "headers": { "retry-after": "3" },
+    "body": {
+      "type": "error",
+      "error": {
+        "type": "rate_limit_error",
+        "message": "Number of request tokens has exceeded your per-minute rate limit"
+      }
+    }
+  },
+  "error_overloaded": {
+    "status": 529,
+    "body": { "type": "error", "error": { "type": "overloaded_error", "message": "Overloaded" } }
+  },
+  "error_credit": {
+    "status": 400,
+    "body": {
+      "type": "error",
+      "error": {
+        "type": "invalid_request_error",
+        "message": "Your credit balance is too low to access the Anthropic API."
+      }
+    }
+  },
+  "error_not_found": {
+    "status": 404,
+    "body": {
+      "type": "error",
+      "error": { "type": "not_found_error", "message": "model: claude-nope" }
+    }
+  }
+}

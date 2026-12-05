@@ -1,0 +1,44 @@
+{
+  "source": "Recorded live on 2026-12-05 by scripts/record-fixtures.mjs; keys scrubbed, header values not stored.",
+  "provider": "gemini",
+  "call": "listModels",
+  "args": [],
+  "exchanges": [
+    {
+      "request": {
+        "url": "https://generativelanguage.googleapis.com/v1beta/models?pageSize=1000",
+        "method": "GET",
+        "headerNames": ["content-type", "x-goog-api-key"]
+      },
+      "response": {
+        "status": 400,
+        "body": {
+          "error": {
+            "code": 400,
+            "message": "API key not valid. Please pass a valid API key.",
+            "status": "INVALID_ARGUMENT",
+            "details": [
+              {
+                "@type": "type.googleapis.com/google.rpc.ErrorInfo",
+                "reason": "API_KEY_INVALID",
+                "domain": "googleapis.com",
+                "metadata": {
+                  "service": "generativelanguage.googleapis.com"
+                }
+              },
+              {
+                "@type": "type.googleapis.com/google.rpc.LocalizedMessage",
+                "locale": "en-US",
+                "message": "API key not valid. Please pass a valid API key."
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "error": {
+    "kind": "auth",
+    "status": 400
+  }
+}

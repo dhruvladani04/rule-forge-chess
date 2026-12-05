@@ -1,0 +1,253 @@
+{
+  "source": "Handwritten from https://ai.google.dev/api/generate-content and /api/models (2026-12-05). Live recordings live in recorded/. 2026-12-05: 429 fixtures follow the QuotaFailure/RetryInfo detail shape; the same \"exceeded your current quota\" message is sent for per-minute limits (seen live).",
+  "complete_ok": {
+    "status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "{\"answer\":\"pong\"}"
+              }
+            ]
+          },
+          "finishReason": "STOP",
+          "index": 0
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 21,
+        "candidatesTokenCount": 6,
+        "thoughtsTokenCount": 40,
+        "cachedContentTokenCount": 10,
+        "totalTokenCount": 67
+      },
+      "modelVersion": "gemini-3.8-flash-001",
+      "responseId": "abc"
+    }
+  },
+  "complete_thought_parts": {
+    "status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "thinking...",
+                "thought": true
+              },
+              {
+                "text": "```json\n{\"answer\":\"pong\"}\n```"
+              }
+            ]
+          },
+          "finishReason": "STOP"
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 21,
+        "candidatesTokenCount": 9
+      }
+    }
+  },
+  "complete_truncated": {
+    "status": 200,
+    "body": {
+      "candidates": [
+        {
+          "content": {
+            "parts": [
+              {
+                "text": "{\"answer\":"
+              }
+            ]
+          },
+          "finishReason": "MAX_TOKENS"
+        }
+      ],
+      "usageMetadata": {
+        "promptTokenCount": 21,
+        "candidatesTokenCount": 3
+      }
+    }
+  },
+  "prompt_blocked": {
+    "status": 200,
+    "body": {
+      "promptFeedback": {
+        "blockReason": "SAFETY"
+      },
+      "usageMetadata": {
+        "promptTokenCount": 9
+      }
+    }
+  },
+  "candidate_blocked": {
+    "status": 200,
+    "body": {
+      "candidates": [
+        {
+          "finishReason": "PROHIBITED_CONTENT"
+        }
+      ]
+    }
+  },
+  "list_page1": {
+    "status": 200,
+    "body": {
+      "models": [
+        {
+          "name": "models/gemini-3.8-flash",
+          "displayName": "Gemini 3.8 Flash",
+          "inputTokenLimit": 1048576,
+          "supportedGenerationMethods": ["generateContent", "countTokens"]
+        },
+        {
+          "name": "models/text-embedding-005",
+          "displayName": "Embedding",
+          "supportedGenerationMethods": ["embedContent"]
+        }
+      ],
+      "nextPageToken": "p2"
+    }
+  },
+  "list_page2": {
+    "status": 200,
+    "body": {
+      "models": [
+        {
+          "name": "models/gemini-9-experimental",
+          "displayName": "Gemini 9 Experimental",
+          "supportedGenerationMethods": ["generateContent"]
+        }
+      ]
+    }
+  },
+  "error_bad_key": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": 400,
+        "message": "API key not valid. Please pass a valid API key.",
+        "status": "INVALID_ARGUMENT",
+        "details": [
+          {
+            "reason": "API_KEY_INVALID"
+          }
+        ]
+      }
+    }
+  },
+  "error_permission": {
+    "status": 403,
+    "body": {
+      "error": {
+        "code": 403,
+        "message": "Permission denied on resource project.",
+        "status": "PERMISSION_DENIED"
+      }
+    }
+  },
+  "error_not_found": {
+    "status": 404,
+    "body": {
+      "error": {
+        "code": 404,
+        "message": "models/gemini-0 is not found for API version v1beta.",
+        "status": "NOT_FOUND"
+      }
+    }
+  },
+  "error_rate": {
+    "status": 429,
+    "headers": {
+      "retry-after": "2"
+    },
+    "body": {
+      "error": {
+        "code": 429,
+        "message": "Resource has been exhausted (e.g. check quota). Requests per minute exceeded, retry shortly.",
+        "status": "RESOURCE_EXHAUSTED"
+      }
+    }
+  },
+  "error_quota": {
+    "status": 429,
+    "body": {
+      "error": {
+        "code": 429,
+        "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.",
+        "status": "RESOURCE_EXHAUSTED",
+        "details": [
+          {
+            "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+            "violations": [
+              {
+                "quotaMetric": "generativelanguage.googleapis.com/generate_content_paid_tier_requests",
+                "quotaId": "GenerateRequestsPerDayPerProjectPerModel",
+                "quotaDimensions": {
+                  "location": "global",
+                  "model": "gemini-3.1-pro"
+                },
+                "quotaValue": "25"
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "error_server": {
+    "status": 503,
+    "body": {
+      "error": {
+        "code": 503,
+        "message": "The model is overloaded. Please try again later.",
+        "status": "UNAVAILABLE"
+      }
+    }
+  },
+  "error_interactions_style": {
+    "status": 429,
+    "body": {
+      "error": {
+        "code": "quota_exceeded",
+        "message": "Quota exceeded for this billing account."
+      }
+    }
+  },
+  "error_rate_minute": {
+    "status": 429,
+    "body": {
+      "error": {
+        "code": 429,
+        "message": "You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://ai.google.dev/gemini-api/docs/rate-limits.",
+        "status": "RESOURCE_EXHAUSTED",
+        "details": [
+          {
+            "@type": "type.googleapis.com/google.rpc.QuotaFailure",
+            "violations": [
+              {
+                "quotaMetric": "generativelanguage.googleapis.com/generate_content_paid_tier_requests",
+                "quotaId": "GenerateRequestsPerMinutePerProjectPerModel",
+                "quotaDimensions": {
+                  "location": "global",
+                  "model": "gemini-3.1-pro"
+                },
+                "quotaValue": "25"
+              }
+            ]
+          },
+          {
+            "@type": "type.googleapis.com/google.rpc.RetryInfo",
+            "retryDelay": "12s"
+          }
+        ]
+      }
+    }
+  }
+}

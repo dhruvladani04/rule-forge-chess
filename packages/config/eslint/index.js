@@ -82,6 +82,14 @@ export default tseslint.config(
     },
   },
   {
+    // @rf/ai is isomorphic (06, ADR-004): the same code runs in the browser with the user's key.
+    // Node built-ins only in the server subpath (@rf/ai/server, e.g. DNS for the SSRF guard).
+    name: "rf/ai-isomorphic",
+    files: ["packages/ai/src/**/*.ts"],
+    ignores: ["packages/ai/src/server/**"],
+    rules: { "import-x/no-nodejs-modules": "error" },
+  },
+  {
     // i18n-ready: no hard-coded UI text in components; strings live in packages/ui/src/strings.
     name: "rf/no-literal-ui-text",
     files: ["apps/web/**/*.tsx", "packages/ui/src/**/*.tsx"],

@@ -1,6 +1,6 @@
 # Private working docs (kept local, not published)
-specs/
-prompts/
+/specs/
+/prompts/
 .claude/
 CLAUDE.md
 MEMORY.md

@@ -1,0 +1,120 @@
+{
+  "source": "Handwritten from https://docs.typesafe.ai/api (OpenAPI) and https://aistudio.google.com/docs/decisions-api (2026-12-05). Live recordings live in recorded/.",
+  "jev_ok": {
+    "status": 200,
+    "body": {
+      "model": "jev-1.14.0",
+      "answers": {
+        "intent": {
+          "type": "choice",
+          "choice": "edit",
+          "confidence": 0.93,
+          "probabilities": {
+            "new_variant": 0.03,
+            "edit": 0.93,
+            "what_if_mod": 0.01,
+            "explain": 0.02,
+            "off_topic": 0.01
+          }
+        },
+        "needs_clarification": { "type": "noul", "noul": 0.12 },
+        "complexity": {
+          "type": "score",
+          "score": 0.2,
+          "confidence": 0.81,
+          "legend": { "0": "a", "1": "b", "2": "c" },
+          "probabilities": { "0": 0.81, "1": 0.18, "2": 0.01 }
+        }
+      },
+      "usage": { "input_tokens": 410, "output_tokens": 9 }
+    }
+  },
+  "jev_unsure": {
+    "status": 200,
+    "body": {
+      "model": "jev-1.14.0",
+      "answers": {
+        "intent": {
+          "type": "choice",
+          "choice": "edit",
+          "confidence": 0.55,
+          "probabilities": { "edit": 0.55, "new_variant": 0.45 }
+        },
+        "needs_clarification": { "type": "noul", "noul": 0.6 },
+        "complexity": {
+          "type": "score",
+          "score": 1.4,
+          "confidence": 0.5,
+          "legend": {},
+          "probabilities": { "0": 0.1, "1": 0.4, "2": 0.5 }
+        }
+      },
+      "usage": { "input_tokens": 410, "output_tokens": 9 }
+    }
+  },
+  "gemini_ok": {
+    "status": 200,
+    "body": {
+      "answers": {
+        "intent": {
+          "type": "choice",
+          "choice": "off_topic",
+          "probabilities": {
+            "off_topic": 0.97,
+            "edit": 0.01,
+            "new_variant": 0.01,
+            "what_if_mod": 0.005,
+            "explain": 0.005
+          },
+          "confidence": 0.97
+        },
+        "needs_clarification": { "type": "noul", "noul": 0.03, "confidence": 0.97 },
+        "complexity": {
+          "type": "score",
+          "score": 1.12,
+          "legend": { "0": "a", "1": "b", "2": "c" },
+          "probabilities": { "0": 0.03, "1": 0.83, "2": 0.14 },
+          "confidence": 0.83
+        }
+      },
+      "usage": {
+        "total_input_tokens": 380,
+        "input_tokens_by_modality": [{ "modality": "text", "tokens": 380 }],
+        "total_output_tokens": 0,
+        "total_tokens": 380
+      }
+    }
+  },
+  "gemini_moderation_hide": {
+    "status": 200,
+    "body": {
+      "answers": {
+        "violates_policy": { "type": "noul", "noul": 0.96, "confidence": 0.96 },
+        "category": {
+          "type": "choice",
+          "choice": "harassment",
+          "probabilities": { "harassment": 0.9, "other": 0.1 },
+          "confidence": 0.9
+        }
+      },
+      "usage": { "total_input_tokens": 120, "total_output_tokens": 0, "total_tokens": 120 }
+    }
+  },
+  "gemini_safety": {
+    "status": 400,
+    "body": {
+      "error": {
+        "code": "safety",
+        "message": "Request blocked due to safety violations (harmful content). Please modify your input and retry."
+      }
+    }
+  },
+  "jev_unauthorized": { "status": 401, "body": { "detail": "Missing or invalid API key." } },
+  "jev_overloaded": { "status": 529, "body": { "detail": "Overloaded" } },
+  "jev_422": {
+    "status": 422,
+    "body": {
+      "detail": [{ "loc": ["body", "questions"], "msg": "field required", "type": "missing" }]
+    }
+  }
+}
