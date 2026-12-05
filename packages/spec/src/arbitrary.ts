@@ -260,3 +260,49 @@ export function arbitraryRuleSpec(): fc.Arbitrary<Record<string, unknown>> {
         }));
     });
 }
+
+interface PlayableShape {
+  board: { width: number; height: number; tiles: { at: string[] }[] };
+  pieces: Record<string, { royal?: boolean }>;
+  setup: { placement: { pieces: { at: string; piece: string; side: string }[] } };
+  abilities: { kind: string; target?: string }[];
+  rules: { type: string; enforce?: boolean }[];
+  win?: unknown[];
+}
+
+/**
+ * Valid specs that also pass the engine's semantic compile most of the time (M3). Repairs what the
+ * schema allows but engine L1 rejects: each side gets a piece, tiles under starting pieces go, swap
+ * targets a piece, and royal-dependent wins fall back to elimination when a side lacks a royal.
+ */
+export function makePlayable(raw: Record<string, unknown>): Record<string, unknown> {
+  const spec = structuredClone(raw) as unknown as PlayableShape;
+  const list = spec.setup.placement.pieces;
+  const first = Object.keys(spec.pieces)[0] ?? "A";
+  for (const side of ["white", "black"]) {
+    if (list.some((p) => p.side === side)) continue;
+    const rank = side === "white" ? 1 : spec.board.height;
+    for (let f = 0; f < spec.board.width; f++) {
+      const at = squareName(f, rank);
+      if (!list.some((p) => p.at === at)) {
+        list.push({ at, piece: first, side });
+        break;
+      }
+    }
+  }
+  const occupied = new Set(list.map((p) => p.at));
+  spec.board.tiles = spec.board.tiles.filter((t) => !t.at.some((a) => occupied.has(a)));
+  for (const a of spec.abilities) if (a.kind === "swap") a.target = "enemy_piece";
+  const royalSides = new Set(list.filter((p) => spec.pieces[p.piece]?.royal).map((p) => p.side));
+  if (royalSides.size < 2) {
+    spec.win = [{ eliminate: true }];
+    spec.rules = spec.rules
+      .filter((r) => r.type !== "check")
+      .concat([{ type: "check", enforce: false }]);
+  }
+  return spec as unknown as Record<string, unknown>;
+}
+
+export function arbitraryPlayableSpec(): fc.Arbitrary<Record<string, unknown>> {
+  return arbitraryRuleSpec().map(makePlayable);
+}

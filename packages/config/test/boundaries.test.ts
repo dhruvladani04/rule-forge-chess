@@ -55,6 +55,18 @@ describe("dependency boundaries (specs/03)", () => {
     expect(messages.some((m) => m.ruleId === "no-restricted-properties")).toBe(true);
   });
 
+  it("M3: validation may import the bot; the bot may not import validation", async () => {
+    const ok = await lintAs("validation-imports-bot.ts", "packages/validation/src/x.ts");
+    expect(ok.filter((m) => m.severity === 2)).toEqual([]);
+    const bad = await lintAs("bot-imports-validation.ts", "packages/bot/src/x.ts");
+    expect(bad.some((m) => m.ruleId === "no-restricted-imports")).toBe(true);
+  });
+
+  it("M3: Math.random inside the bot is an error (deterministic node-budget mode)", async () => {
+    const messages = await lintAs("engine-math-random.ts", "packages/bot/src/x.ts");
+    expect(messages.some((m) => m.ruleId === "no-restricted-properties")).toBe(true);
+  });
+
   it("M0: validation may import engine and spec", async () => {
     const messages = await lintAs("validation-ok.ts", "packages/validation/src/x.ts");
     expect(messages.filter((m) => m.severity === 2)).toEqual([]);

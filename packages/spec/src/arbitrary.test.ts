@@ -1,6 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { arbitraryRuleSpec } from "./arbitrary.js";
+import { arbitraryPlayableSpec, arbitraryRuleSpec } from "./arbitrary.js";
 import { canonicalJSON, specHash } from "./core/index.js";
 import { normalize } from "./normalize.js";
 
@@ -34,6 +34,19 @@ describe("FR-SPEC-11: arbitrary valid specs", () => {
           expect(twice && specHash(twice)).toBe(specHash(once));
         }),
         { numRuns: 300, seed: 7 },
+      );
+    },
+    PROPERTY_TIMEOUT_MS,
+  );
+
+  it(
+    "FR-SPEC-11: arbitraryPlayableSpec stays schema-valid (300 cases)",
+    () => {
+      fc.assert(
+        fc.property(arbitraryPlayableSpec(), (raw) => {
+          expect(normalize(raw).errors).toEqual([]);
+        }),
+        { numRuns: 300, seed: 11 },
       );
     },
     PROPERTY_TIMEOUT_MS,

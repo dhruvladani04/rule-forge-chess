@@ -54,6 +54,8 @@ export const Meta = z.object({
   tags: z.array(Tag).max(LIMITS.tags).default([]),
   theme: z.enum(["classic", "fantasy", "competitive", "experimental", "auto"]).default("auto"),
   language: z.literal("en").default("en"),
+  // No default on purpose: an absent flag must not change existing spec hashes (07, M3).
+  drawishByDesign: z.boolean().optional(),
 });
 
 export const RuleSpecSchema = z.object({

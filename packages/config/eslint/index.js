@@ -6,7 +6,13 @@ import globals from "globals";
 import { boundaryConfigs } from "./boundaries.js";
 
 // Deterministic code: the engine and the Zod-free spec core it imports.
-const ENGINE_FILES = ["packages/engine/src/**/*.ts", "packages/spec/src/core/**/*.ts"];
+const ENGINE_FILES = [
+  "packages/engine/src/**/*.ts",
+  "packages/spec/src/core/**/*.ts",
+  // Bot and validation must stay deterministic too (07 §Determinism); clocks are injected.
+  "packages/bot/src/**/*.ts",
+  "packages/validation/src/**/*.ts",
+];
 
 export default tseslint.config(
   {
@@ -44,6 +50,8 @@ export default tseslint.config(
     // Golden rule 3: engine purity. Randomness only via the seeded RNG in state; no clock.
     name: "rf/engine-purity",
     files: ENGINE_FILES,
+    // Worker entry files are the only place a real clock (performance.now) is read.
+    ignores: ["packages/*/src/worker/**"],
     rules: {
       "no-restricted-globals": [
         "error",

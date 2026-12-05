@@ -6,7 +6,8 @@ import { fileURLToPath } from "node:url";
 export const ALLOWED_DEPS = {
   spec: [],
   engine: ["spec"],
-  validation: ["spec", "engine"],
+  // validation runs bot-vs-bot games for L3 and the Balanced badge (M3)
+  validation: ["spec", "engine", "bot"],
   bot: ["spec", "engine"],
   // ai runs the repair loop with engine + validation findings (06)
   ai: ["spec", "engine", "validation"],

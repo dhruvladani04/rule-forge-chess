@@ -2,7 +2,13 @@
 export { ENGINE_VERSION } from "./version.js";
 export { compile } from "./compile.js";
 export { initialState, stateToJSON, stateFromJSON, type GameStateJSON } from "./state.js";
-export { legalMoves } from "./legal.js";
+export {
+  legalMoves,
+  legalMovesWithStates,
+  activeTable,
+  pseudoMoves,
+  exposesRoyal,
+} from "./legal.js";
 export { applyMove, outcome, inCheck, IllegalMoveError } from "./api.js";
 export { stateHash, positionKey } from "./hash.js";
 export { moveKey, moveToString } from "./notation.js";
@@ -23,6 +29,7 @@ export type {
   PieceInstance,
   Result,
   RulebookSection,
+  RuleTable,
   Seed,
   Side,
 } from "./types.js";
