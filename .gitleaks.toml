@@ -1,0 +1,25 @@
+# gitleaks config: the default rules, plus an allowlist of the *exact* fake credentials used by
+# tests and the fixture recorder in packages/ai (key scrubbing and error-path tests need
+# realistic-looking keys). Only these literal values are allowed; every other match still fails CI.
+# Add a new fake key here only if it is obviously fake (TEST/EVAL/INVALID/zeros) and used in tests.
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake test keys in packages/ai (never real credentials)"
+regexes = [
+  '''^AIzaEVALKEY0123456789abcdefghijk$''',
+  '''^AIzaK0123456789$''',
+  '''^AIzaKEY0123456789abcdefghijklmnop$''',
+  '''^AIzaMAINKEY0123456789abcdefghij$''',
+  '''^AIzaSyInvalidKeyForFixtureRecording00000$''',
+  '''^AIzaSySECRETKEY0123456789abcdefghij$''',
+  '''^AIzaTESTKEY0123456789abcdefghijkl$''',
+  '''^sk-ant-test-0123456789abcdef$''',
+  '''^sk-ant-zzzzzzzzzzzzzzzz$''',
+  '''^sk-fastkey0123456789$''',
+  '''^sk-proj-abcdefghijklmnop1234$''',
+  '''^sk-test-0123456789abcdefgh$''',
+  '''^ts_invalid_key_for_fixture_recording$''',
+]
