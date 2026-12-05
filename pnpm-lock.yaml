@@ -346,6 +346,12 @@ importers:
       '@rf/config':
         specifier: workspace:*
         version: link:../config
+      '@types/node':
+        specifier: ^22.20.7
+        version: 22.20.7
+      fast-check:
+        specifier: ^4.11.0
+        version: 4.11.0
       typescript:
         specifier: ~5.9.3
         version: 5.9.3

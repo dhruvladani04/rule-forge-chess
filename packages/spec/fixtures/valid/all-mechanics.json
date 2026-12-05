@@ -25,6 +25,7 @@
       { "kind": "hazard", "at": ["e5"] },
       { "kind": "portal", "pairId": "p1", "at": ["c3", "f6"] },
       { "kind": "promotion_zone", "at": ["b8", "c8"], "owner": "white" },
+      { "kind": "promotion_zone", "at": ["f1", "g1"], "owner": "black" },
       { "kind": "slow", "at": ["d5"] },
       { "kind": "shield", "at": ["e4"] },
       { "kind": "spawn", "at": ["b1"], "owner": "white" },

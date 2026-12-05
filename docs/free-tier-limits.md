@@ -17,6 +17,15 @@ Checked on **2026-12-03** (M0), from web search results. Free-tier limits change
 - **Workers Free: 10 ms CPU per invocation.** Time spent waiting does not count.
 - **Durable Objects:** the DO limits page states a 30 s default CPU per request (configurable up to 5 minutes). DOs are a kind of Worker, so the plan's Workers limits very likely apply and the Free plan's 10 ms cap governs. **I did not find an explicit statement confirming this. Measure on a real Free-plan deploy in M2/M7 before relying on either number.**
 
+## Measured engine cost (M2, 2026-12-03)
+
+`pnpm --filter @rf/engine bench` on Node 22 on the dev laptop (Workers will be slower). Timings swing about 2× between a quiet and a loaded machine, so these are ranges over 5 runs of the final code:
+
+- **NFR-1** `legalMoves`, 1,880 positions on the seven 8×8 presets: p50 0.22-0.52 ms, **p95 0.7-1.3 ms** (budget 5 ms; passes on every run). Occasional single maxima of 5-14 ms are GC pauses.
+- **One full server-side move** (`legalMoves` + validated `applyMove`), worst case per ruleset: merge_masters max 2.2-11.5 ms, rule_roulette 2.3-9.2 ms, shapeshifters 1.1-3.4 ms, the synthetic all-mechanics fixture 4.5-14 ms (only 4 positions; it is deliberately extreme).
+- The legality check runs a lighter pipeline (execute, tiles, triggers, respawns) for trigger-heavy rulesets; that cut the worst case roughly 5× during M2.
+- **Verdict:** typical presets fit the 10 ms Workers Free limit with margin on a fast laptop, but complex trigger-heavy variants can exceed it, and Workers CPUs are slower. Re-measure on a real Free-plan deploy in M7. Mitigation ready: the room validates only the proposed move (one legality simulation) instead of generating the full legal list, which is far cheaper.
+
 ## Threats to our design
 
 1. **Server-side `legalMoves` vs 10 ms CPU (high).** ADR-003 has the room's Durable Object run the engine on every move. A worst-case position (large board, slides, triggers, check enforcement) may exceed 10 ms. Mitigations if it does: (a) cap board and rule complexity for online play, (b) the server validates the one proposed move rather than generating all moves (check enforcement still needs an attack scan), (c) move to Workers Paid ($5/month, 30 s CPU). Benchmark in M2 (already an acceptance item) and again on a real deploy in M7.

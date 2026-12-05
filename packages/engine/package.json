@@ -14,15 +14,23 @@
   },
   "scripts": {
     "build": "tsc -b",
-    "typecheck": "tsc -b",
-    "test": "vitest run"
+    "typecheck": "tsc -b && tsc -p tsconfig.test.json",
+    "test": "vitest run",
+    "bench": "node scripts/bench.mjs",
+    "goldens": "node scripts/record-goldens.mjs"
   },
   "dependencies": {
     "@rf/spec": "workspace:*"
   },
   "devDependencies": {
     "@rf/config": "workspace:*",
+    "@types/node": "^22.20.7",
+    "fast-check": "^4.11.0",
     "typescript": "~5.9.3",
     "vitest": "^4.1.0"
-  }
+  },
+  "files": [
+    "dist",
+    "LICENSE"
+  ]
 }
